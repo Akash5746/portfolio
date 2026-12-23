@@ -98,11 +98,18 @@ interface SectionScript {
   line: string
 }
 
+/**
+ * Every page section gets its own gesture and spoken note. Hands alternate down the page
+ * (Home L → About R → Experience L → Projects R → Skills L → Education R → Contact L).
+ */
 export const SECTION_SCRIPTS: Record<string, SectionScript> = {
+  home: { clip: "wave", hand: "L", line: "Welcome to my portfolio!" },
+  about: { clip: "curious", hand: "R", line: "A little about me!" },
   experience: { clip: "point", hand: "L", line: "Check out my journey!" },
   projects: { clip: "webShoot", hand: "R", line: "Thwip! Check out my work!" },
   skills: { clip: "thumbsUp", hand: "L", line: "Confident in these skills!" },
-  contact: { clip: "wave", hand: "R", line: "Let's connect!" },
+  education: { clip: "point", hand: "R", line: "My education & certifications!" },
+  contact: { clip: "wave", hand: "L", line: "Let's connect!" },
 }
 
 export const GREETING_LINE = "Hey! Welcome to my portfolio!"
@@ -366,20 +373,21 @@ const CLIPS: Record<ClipName, ClipDef> = {
     },
   },
 
-  /* Experience: points at the page with one finger and says "Check out my journey!". */
+  /* Points at the page with one finger — used by Experience (left hand) and Education (right). */
   point: {
     priority: 50,
-    fixedHand: "L",
     build(tl, ctx) {
       const { pose } = ctx
+      const dir = ctx.hand === "L" ? -1 : 1
+      const arm = pose[armKey(ctx.hand)]
       relaxOther(tl, ctx, 0, 0.26)
       tweenPartial(
         tl,
         pose,
         {
-          spine: v3(0.03, -0.08, 0.05),
-          chest: v3(0.02, -0.2, 0),
-          head: v3(0.02, -0.3, 0.05),
+          spine: v3(0.03, dir * 0.08, dir * -0.05),
+          chest: v3(0.02, dir * 0.2, 0),
+          head: v3(0.02, dir * 0.3, dir * -0.05),
           eyeL: EYE_HAPPY,
           eyeR: EYE_HAPPY,
           eyeGlow: 0.98,
@@ -397,8 +405,8 @@ const CLIPS: Record<ClipName, ClipDef> = {
         0.34,
       )
       const hold = 0.5
-      tl.to(pose.armL.elbow, { z: 0.3, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, hold)
-      tl.to(pose.armL.shoulder, { z: 2.3, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, hold)
+      tl.to(arm.elbow, { z: 0.3, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, hold)
+      tl.to(arm.shoulder, { z: 2.3, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, hold)
       const out = hold + 1.2
       tweenToIdle(tl, pose, out, 0.52, "power2.inOut")
     },
@@ -559,6 +567,13 @@ const CLIPS: Record<ClipName, ClipDef> = {
       const dir = Math.random() < 0.5 ? -1 : 1
       relaxOther(tl, ctx, 0, 0.25)
       gestureArm(tl, ctx, ARM_CURIOUS, 0.05, 0.35, "back.out(1.6)")
+      tl.call(
+        () => {
+          if (ctx.line) ctx.say(ctx.line, 4200)
+        },
+        undefined,
+        0.12,
+      )
       tweenPartial(
         tl,
         pose,
@@ -1139,6 +1154,9 @@ export class SpiderAnimationController {
   }
 
   startGreeting() {
+    // The landing sequence greets the visitor at the top of the page, so Home should not
+    // immediately replay its own section wave right after it.
+    this.announcedSection = "home"
     if (this.reducedMotion) {
       this.play("wave", { hand: "R", line: GREETING_LINE, priority: 100 })
     } else {
@@ -1153,6 +1171,12 @@ export class SpiderAnimationController {
     const def = CLIPS[name]
     const priority = opts.priority ?? def.priority
     if (this.timeline && priority < this.activePriority) return false
+
+    // Cross-fading from a finished clip that left the body in a special pose (sitting,
+    // crouching, swinging...) needs a quick way back to the neutral stance; otherwise
+    // channels the new clip never touches (root height, legs) would stay behind.
+    const interruptedBodyPose =
+      this.timeline !== null && this.activeClip !== null && this.activeClip !== "landing"
 
     this.killTimeline()
     this.clearRandom()
@@ -1171,6 +1195,27 @@ export class SpiderAnimationController {
     }
 
     const tl = gsap.timeline({ paused: true })
+    if (interruptedBodyPose && name !== "landing") {
+      const idle = createIdlePose()
+      // Added before the clip's own tweens so the new clip always wins shared channels.
+      tweenPartial(
+        tl,
+        this.pose,
+        {
+          root: idle.root,
+          rootRot: idle.rootRot,
+          hips: idle.hips,
+          spine: idle.spine,
+          chest: idle.chest,
+          neck: idle.neck,
+          legL: idle.legL,
+          legR: idle.legR,
+        },
+        0.32,
+        "power2.out",
+        0,
+      )
+    }
     def.build(tl, ctx)
     if (name !== "landing" && this.fx.appear < 0.9) {
       tl.fromTo(
@@ -1247,7 +1292,10 @@ export class SpiderAnimationController {
       return
     }
     if (id === this.announcedSection) return
-    if (this.timeline && this.activePriority >= 50) {
+    // Only the intro landing owns the stage. Any other active gesture (another section,
+    // an idle clip or a surprise) cross-fades straight into the new section's gesture so
+    // quick scrolling stays fluid instead of queuing stale animations.
+    if (this.timeline && this.activePriority >= 100) {
       this.pendingSection = id
       return
     }
