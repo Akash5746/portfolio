@@ -6,9 +6,10 @@ import { ThemeProvider } from "@/components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata = {
-  title: "Akash Mishra - Software Developer",
-  description: "Portfolio website of Akash Mishra, Software Developer and Computer Science Engineering Student",
-    generator: 'v0.dev'
+  title: "Akash Mishra | Java Full Stack Engineer",
+  description:
+    "Portfolio of Akash Mishra, Java Full Stack Engineer building enterprise banking applications with Java, Spring Boot, React.js, and Next.js.",
+  generator: "v0.dev",
 }
 
 export default function RootLayout({

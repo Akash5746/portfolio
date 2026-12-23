@@ -21,7 +21,7 @@ export default function HeroContent() {
             delay={0.5}
           />
           <TextReveal
-            text="Software Developer & Computer Science Engineer"
+            text="Java Full Stack Engineer"
             className="text-xl md:text-2xl text-muted-foreground mb-8"
             delay={0.8}
           />
@@ -43,7 +43,11 @@ export default function HeroContent() {
               size="lg"
               className="text-lg relative overflow-hidden group"
             >
-              <a href="#" className="flex items-center gap-2">
+              <a
+                href="/Akash-Mishra-Resume.pdf"
+                download="Akash-Mishra-Resume.pdf"
+                className="flex items-center gap-2"
+              >
                 <Download size={18} />
                 <span className="relative z-10">Download Resume</span>
                 <span className="absolute inset-0 bg-primary/10 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></span>

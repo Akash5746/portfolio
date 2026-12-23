@@ -159,7 +159,7 @@ export default function Home() {
         serviceId,
         templateId,
         templateParams,
-        publicKey
+        publicKey,
       );
       console.log("Email sent successfully:", response);
 
@@ -192,6 +192,24 @@ export default function Home() {
   };
   // Project data
   const projects = [
+    {
+      title: "North Chat",
+      description:
+        "A real-time chat platform supporting 500+ users with sub-200ms message delivery. Built a responsive React and shadcn/ui interface, Java Spring Boot services, WebSocket event handling, and Redis-backed caching and presence updates.",
+      image: "/north-chat.png?height=400&width=600",
+      category: "Real-Time Application",
+      date: "Apr 2024",
+      demoUrl: "https://github.com/Akash5746",
+      githubUrl: "https://github.com/Akash5746",
+      technologies: [
+        "Java",
+        "Spring Boot",
+        "React.js",
+        "Redis",
+        "WebSockets",
+        "Docker",
+      ],
+    },
     {
       title: "MyAIML Platform",
       description:
@@ -235,6 +253,24 @@ export default function Home() {
       demoUrl: "https://github.com/Akash5746/Job-Portal",
       githubUrl: "https://github.com/Akash5746/Job-Portal",
       technologies: ["React", "Node.js", "MongoDB", "Express", "JWT"],
+    },
+    {
+      title: "Swift Forms",
+      description:
+        "An NLP-powered FastAPI microservice that delivers context-aware form suggestions, reducing completion time by 60%. Integrated with a Chrome extension and designed for responsive, asynchronous API interactions with rigorous testing.",
+      // image: "/MyAIML.png?height=400&width=600",
+      category: "AI / NLP",
+      date: "Jun 2023",
+      demoUrl: "https://github.com/Akash5746",
+      githubUrl: "https://github.com/Akash5746",
+      technologies: [
+        "Python",
+        "FastAPI",
+        "JavaScript",
+        "NLP",
+        "Chrome Extension",
+        "Git",
+      ],
     },
 
     {
@@ -298,13 +334,14 @@ export default function Home() {
 
   // Skills data
   const programmingSkills = [
-    { name: "C", level: "Advanced", percentage: 85 },
-    { name: "C++", level: "Advanced", percentage: 85 },
-    { name: "Python", level: "Advanced", percentage: 90 },
-    { name: "SQL", level: "Advanced", percentage: 85 },
-    { name: "HTML", level: "Advanced", percentage: 90 },
-    { name: "CSS", level: "Advanced", percentage: 85 },
-    { name: "JavaScript", level: "Advanced", percentage: 90 },
+    { name: "Java", level: "Advanced", percentage: 95 },
+    { name: "Spring Boot", level: "Advanced", percentage: 92 },
+    { name: "React.js", level: "Advanced", percentage: 90 },
+    { name: "Next.js", level: "Advanced", percentage: 88 },
+    { name: "Python", level: "Advanced", percentage: 88 },
+    { name: "JavaScript / TypeScript", level: "Advanced", percentage: 90 },
+    { name: "SQL / PL/SQL", level: "Advanced", percentage: 92 },
+    { name: "C++", level: "Advanced", percentage: 82 },
   ];
 
   const dataSkills = [
@@ -368,7 +405,8 @@ export default function Home() {
                   className="text-lg relative overflow-hidden group"
                 >
                   <a
-                    href="https://drive.google.com/file/d/1Q4KxfBIu0OEvVcl9aKehtosjgDaqsIW8/view?usp=sharing"
+                    href="/Akash-Mishra-Resume.pdf"
+                    download="Akash-Mishra-Resume.pdf"
                     className="flex items-center gap-2"
                   >
                     <span className="relative z-10">Download Resume</span>
@@ -395,22 +433,19 @@ export default function Home() {
               transition={{ duration: 0.6 }}
             >
               <p className="text-lg leading-relaxed mb-6">
-                I’m Akash Mishra, a Full Stack Software Developer with
-                experience building production-grade applications across
-                frontend, backend, and cloud platforms. I graduated in 2025 in
-                Computer Science from Chandigarh University and currently work
-                at Dextra Labs, contributing to a global healthcare platform
-                used by thousands of surgeons by building features, integrating
-                APIs, and working with cloud services using React.js, React
-                Native, Angular, Node.js, and NestJS.
+                I’m a Java full-stack engineer who enjoys turning complex
+                workflows into reliable, intuitive products. At JPMorgan Chase,
+                I help build and maintain enterprise payment applications—where
+                correctness, resilience, and a clear user experience matter.
               </p>
               <p className="text-lg leading-relaxed">
-                I focus on clean architecture, scalability, performance, and
-                secure RESTful APIs, with experience in TypeScript, Next.js,
-                PostgreSQL, MongoDB, Redis, Docker, and Linux, along with
-                backend fundamentals from Java and Spring Boot. I’m excited to
-                take ownership across the stack and deliver reliable,
-                production-ready systems.
+                I’m comfortable moving across the stack: shaping React and
+                Next.js interfaces, designing Spring Boot services and REST
+                APIs, working with Oracle/PLSQL data, and deploying with Docker,
+                Kubernetes, and CI/CD. I also bring a builder’s mindset from
+                healthcare, real-time chat, and AI projects, with a strong
+                preference for clean code, thoughtful automation, and measurable
+                impact.
               </p>
             </motion.div>
 
@@ -457,102 +492,85 @@ export default function Home() {
           <div className="container">
             <SectionHeading title="Work Experience" />
 
-            <div className="max-w-3xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
+                className="h-full"
               >
-                <Card className="shadow-lg transform transition-all duration-500 hover:shadow-xl hover:-translate-y-2">
+                <Card className="h-full flex flex-col shadow-lg transform transition-all duration-500 hover:shadow-xl hover:-translate-y-2">
                   <CardHeader>
-                    <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3">
                       <div>
-                        <CardTitle>Software Engineer</CardTitle>
+                        <CardTitle>Java Full Stack Software Engineer</CardTitle>
                         <CardDescription>
-                          Dextra Labs Innovation Pvt Ltd
+                          JPMorgan Chase &amp; Co. (via mthree)
                         </CardDescription>
                       </div>
-                      <Badge className="bg-primary hover:bg-primary/90">
-                        Jul 2025 - Present
+                      <Badge className="w-fit shrink-0 bg-primary hover:bg-primary/90">
+                        Jul 2026 - Present
                       </Badge>
                     </div>
                   </CardHeader>
-                  <CardContent>
-                    <ul className="list-disc pl-5 space-y-2">
+                  <CardContent className="flex-1">
+                    <ul className="list-disc pl-5 space-y-3">
                       <li>
-                        Contributed as a Software Engineer on enterprise-scale
-                        web applications, supporting the development and
-                        maintenance of end-to-end solutions that integrate
-                        backend services with user-facing interfaces. Developed
-                        and enhanced React-based frontend components and
-                        integrated them with RESTful APIs built using Java and
-                        Spring Boot, ensuring reliable data exchange and
-                        consistent application behavior. Worked closely with
-                        product owners, designers, and engineering teams to
-                        translate functional requirements into reusable UI
-                        components and intuitive, data-driven user experiences.
+                        Building and improving payment journeys across Treasury
+                        Services Payments and Virtual Branch using Java, Spring
+                        Boot, React.js, and Next.js.
                       </li>
                       <li>
-                        Actively supported API integration, asynchronous data
-                        processing, and User Acceptance Testing (UAT) for
-                        large-scale systems, ensuring performance, stability,
-                        and reliability across environments. Conducted service
-                        validation and troubleshooting using tools such as
-                        Postman, identified and resolved application and
-                        integration issues, and contributed to technical
-                        documentation. Played a key role in maintaining
-                        production readiness and delivering scalable,
-                        high-quality data-to-decision platforms for enterprise
-                        users.
+                        Designed the Australian BPAY Tax Utility payment flow
+                        end to end, covering interface behavior, backend
+                        services, Oracle data access, and PL/SQL logic.
+                      </li>
+                      <li>
+                        Support business-critical payments and resolve
+                        production issues across Australian and Turkish
+                        workflows, partnering with engineering teams to deliver
+                        stable releases.
                       </li>
                     </ul>
                   </CardContent>
                 </Card>
               </motion.div>
-            </div>
-            <div className="max-w-3xl mx-auto">
+
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="h-full"
               >
-                <Card className="shadow-lg transform transition-all duration-500 hover:shadow-xl hover:-translate-y-2">
+                <Card className="h-full flex flex-col shadow-lg transform transition-all duration-500 hover:shadow-xl hover:-translate-y-2">
                   <CardHeader>
-                    <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                    <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3">
                       <div>
-                        <CardTitle>Software Developer Freelance</CardTitle>
-                        <CardDescription>MyEquation</CardDescription>
+                        <CardTitle>Software Developer</CardTitle>
+                        <CardDescription>Dextra Labs</CardDescription>
                       </div>
-                      <Badge className="bg-primary hover:bg-primary/90">
-                        Jan 2025 - Jul 2025
+                      <Badge className="w-fit shrink-0 bg-primary hover:bg-primary/90">
+                        Jul 2025 - Jan 2026
                       </Badge>
                     </div>
                   </CardHeader>
-                  <CardContent>
-                    <ul className="list-disc pl-5 space-y-2">
+                  <CardContent className="flex-1">
+                    <ul className="list-disc pl-5 space-y-3">
                       <li>
-                        Built and delivered the MyEquation-AIML platform from
-                        concept to production, contributing across both frontend
-                        and backend layers. Developed scalable user interfaces
-                        using Next.js, TypeScript, and Tailwind CSS, and
-                        implemented backend APIs with Node.js, including secure
-                        payment workflows. Optimized API performance and memory
-                        utilization, resulting in a 40% improvement in
-                        application responsiveness and a 50% increase in form
-                        completion rates, while supporting a system designed to
-                        scale for 10,000+ users.
+                        Contributed to SFS, a global healthcare platform serving
+                        15,000+ surgeons, delivering maintainable features in an
+                        Agile/Lean engineering environment.
                       </li>
                       <li>
-                        created the Robo-AI platform with React.js, focusing on
-                        performance optimization and clean, reusable component
-                        architecture. User engagement increased by 35% as a
-                        result of improved information architecture and
-                        responsiveness across devices. In a production-grade
-                        setting, I worked directly with stakeholders to
-                        guarantee usability, maintainability, and alignment with
-                        business objectives.
+                        Developed secure REST APIs and Spring Boot services, and
+                        used Python automation to simplify workflows and
+                        testing.
+                      </li>
+                      <li>
+                        Improved deployment reliability through Docker,
+                        Kubernetes, CI/CD, and systematic unit and API testing.
                       </li>
                     </ul>
                   </CardContent>
@@ -661,7 +679,7 @@ export default function Home() {
                             >
                               <span>{tool}</span>
                             </motion.div>
-                          )
+                          ),
                         )}
                       </div>
                     </div>
@@ -671,20 +689,31 @@ export default function Home() {
                         Cloud & Databases
                       </h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        {["AWS", "MySQL", "Oracle", "RDBMS", "PL/SQL"].map(
-                          (tool, i) => (
-                            <motion.div
-                              key={i}
-                              className="bg-background rounded-lg p-4 text-center shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                              initial={{ opacity: 0, y: 20 }}
-                              whileInView={{ opacity: 1, y: 0 }}
-                              viewport={{ once: true }}
-                              transition={{ duration: 0.3, delay: i * 0.1 }}
-                            >
-                              <span>{tool}</span>
-                            </motion.div>
-                          )
-                        )}
+                        {[
+                          "AWS",
+                          "Docker",
+                          "Kubernetes",
+                          "Jenkins",
+                          "Oracle",
+                          "PostgreSQL",
+                          "MongoDB",
+                          "Git",
+                          "Bitbucket",
+                          "Jules",
+                          "JUnit",
+                          "Jest",
+                        ].map((tool, i) => (
+                          <motion.div
+                            key={i}
+                            className="bg-background rounded-lg p-4 text-center shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.3, delay: i * 0.1 }}
+                          >
+                            <span>{tool}</span>
+                          </motion.div>
+                        ))}
                       </div>
                     </div>
                   </TabsContent>
@@ -739,12 +768,12 @@ export default function Home() {
 
                   <div className="relative z-10 grid grid-cols-2 md:grid-cols-3 gap-4 h-full">
                     {[
+                      "Java",
+                      "Spring Boot",
                       "React.js",
                       "Next.js",
-                      "Node.js",
-                      "Express.js",
-                      "Spring Boot",
-                      "MongoDB",
+                      "Oracle / PL/SQL",
+                      "Docker & Kubernetes",
                     ].map((skill, i) => (
                       <motion.div
                         key={i}
@@ -846,14 +875,14 @@ export default function Home() {
               >
                 <Card className="shadow-lg transform transition-all duration-500 hover:shadow-xl hover:-translate-y-2">
                   <CardHeader>
-                    <CardTitle>Hack Overflow 4.0 (Hack the fest)</CardTitle>
-                    <CardDescription>April 2022</CardDescription>
+                    <CardTitle>Hack Overflow 4.0</CardTitle>
+                    <CardDescription>Runner-up • 180+ teams</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p>
-                      Achieved runner-up in a Hack-Overflow hackathon hosted by
-                      Coding Ninjas at Chandigarh University, competing among
-                      more than 80 teams.
+                      Secured runner-up at Hack Overflow 4.0 Hack the Fest,
+                      representing Chandigarh University among 180+ competing
+                      teams.
                     </p>
                   </CardContent>
                 </Card>
@@ -873,6 +902,28 @@ export default function Home() {
                     <p>
                       Achieved a top 5% rank in the examination with an
                       impressive 90% score.
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+              >
+                <Card className="shadow-lg transform transition-all duration-500 hover:shadow-xl hover:-translate-y-2">
+                  <CardHeader>
+                    <CardTitle>Research Publication</CardTitle>
+                    <CardDescription>
+                      Hybrid CNN–BERT sentiment analysis
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p>
+                      Published research on hybrid CNN–BERT models for
+                      e-commerce sentiment analysis.
                     </p>
                   </CardContent>
                 </Card>
