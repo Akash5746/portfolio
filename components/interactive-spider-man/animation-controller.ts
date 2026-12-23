@@ -184,9 +184,9 @@ function waveOscillation(
 ) {
   const arm = ctx.pose[armKey(ctx.hand)]
   const opts = { duration: period, ease: "sine.inOut", yoyo: true, repeat: cycles - 1 }
-  tl.to(arm.elbow, { z: 0.82, ...opts }, start)
-  tl.to(arm.wrist, { z: 0.28, ...opts }, start)
-  tl.to(arm.shoulder, { z: 2.44, ...opts }, start)
+  tl.to(arm.elbow, { z: 0.7, ...opts }, start)
+  tl.to(arm.wrist, { z: 0.26, ...opts }, start)
+  tl.to(arm.shoulder, { z: 2.38, ...opts }, start)
   return start + period * cycles
 }
 
@@ -435,9 +435,9 @@ const CLIPS: Record<ClipName, ClipDef> = {
       gestureArm(tl, ctx, ARM_WEB_SHOOT, 0.04, 0.3, "back.out(1.8)")
 
       const fire = 0.36
-      fireWeb(tl, fx, "R", fire, 1.75, 0.5)
-      tl.to(pose.armR.shoulder, { z: 2.3, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 1 }, fire)
-      tl.to(pose.armR.wrist, { z: 0.5, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 1 }, fire)
+      fireWeb(tl, fx, "R", fire, 1.45, 0.5)
+      tl.to(pose.armR.shoulder, { z: 2.0, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 1 }, fire)
+      tl.to(pose.armR.wrist, { z: 0.85, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 1 }, fire)
       tl.call(
         () => {
           if (ctx.line) ctx.say(ctx.line, 4300)
@@ -870,7 +870,7 @@ const CLIPS: Record<ClipName, ClipDef> = {
         tl,
         pose,
         {
-          root: v3(0.1, 0.32, 0),
+          root: v3(0.1, 0.26, 0),
           rootRot: v3(-0.06, 0, -0.12),
           hips: v3(0, 0, 0.05),
           spine: v3(-0.06, 0, -0.06),
@@ -891,9 +891,9 @@ const CLIPS: Record<ClipName, ClipDef> = {
 
       const sw = leap + 0.4
       tl.to(pose.rootRot, { z: 0.32, x: -0.04, duration: 0.42, ease: "sine.inOut" }, sw)
-      tl.to(pose.root, { x: -0.34, y: 0.42, duration: 0.42, ease: "sine.inOut" }, sw)
+      tl.to(pose.root, { x: -0.34, y: 0.3, duration: 0.42, ease: "sine.inOut" }, sw)
       tl.to(pose.rootRot, { z: -0.24, duration: 0.42, ease: "sine.inOut" }, sw + 0.42)
-      tl.to(pose.root, { x: 0.18, y: 0.36, duration: 0.42, ease: "sine.inOut" }, sw + 0.42)
+      tl.to(pose.root, { x: 0.18, y: 0.26, duration: 0.42, ease: "sine.inOut" }, sw + 0.42)
       tl.to(pose.rootRot, { z: 0.08, duration: 0.3, ease: "sine.inOut" }, sw + 0.84)
       tl.to(pose.root, { x: 0, y: 0.28, duration: 0.3, ease: "sine.inOut" }, sw + 0.84)
       tl.to(pose.legL.hip, { x: 0.1, duration: 0.42, ease: "sine.inOut", yoyo: true, repeat: 1 }, sw)
@@ -961,7 +961,7 @@ const CLIPS: Record<ClipName, ClipDef> = {
         tl,
         pose,
         {
-          root: v3(0, 0.4, 0),
+          root: v3(0, 0.3, 0),
           rootRot: v3(-0.04, 0, 0.03),
           hips: v3(0.06, 0, 0.03),
           spine: v3(0.02, 0, 0.02),

@@ -94,9 +94,9 @@ export const ARM_TRAIL: ArmPose = {
 
 /** Open hand raised beside the head, palm to the viewer. */
 export const ARM_WAVE: ArmPose = {
-  shoulder: v3(-0.12, 0.05, 2.38),
-  elbow: v3(0, 0, 0.62),
-  wrist: v3(0, 0.12, 0),
+  shoulder: v3(-0.12, 0.05, 2.32),
+  elbow: v3(0, 0, 0.55),
+  wrist: v3(0, 0, 0.12),
   fingers: fingers(0.05, 0.06, 0.07, 0.09),
   spread: 0.6,
   thumb: v3(0.05, -0.3, 0.45),
@@ -130,9 +130,9 @@ export const ARM_THUMBS_UP: ArmPose = {
  * out, middle and ring curled, thumb folded, wrist cocked up and to the left.
  */
 export const ARM_WEB_SHOOT: ArmPose = {
-  shoulder: v3(-0.2, 0.0, 2.2),
-  elbow: v3(0, 0, 1.65),
-  wrist: v3(0.05, 0.05, 0.35),
+  shoulder: v3(-0.18, 0.0, 1.9),
+  elbow: v3(0, 0, 1.4),
+  wrist: v3(0.05, 0.05, 0.7),
   fingers: { index: 0.02, middle: 1.45, ring: 1.5, pinky: 0.06 },
   spread: 0.35,
   thumb: v3(0.1, -0.25, -1.0),

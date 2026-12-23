@@ -171,11 +171,20 @@ export function InteractiveSpiderMan() {
 
       <div
         role="img"
-        aria-label="Animated 3D Spider-Man-inspired hero that gestures as you explore the portfolio"
+        aria-label="Animated 3D Spider-Man hero that gestures as you explore the portfolio"
         className="relative h-[238px] w-[190px] sm:h-[302px] sm:w-[240px] md:h-[371px] md:w-[295px]"
       >
         <SpiderCanvas controller={controller} onReady={handleReady} />
       </div>
+
+      <a
+        href="https://sketchfab.com/3d-models/rigged-spider-man-3d-model-free-download-a84d93e9a85d4a09ac4794532c84286c"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pointer-events-auto mr-1 text-[10px] leading-none text-foreground/40 transition-colors hover:text-foreground/80"
+      >
+        3D model: arjunpkrishna · CC BY 4.0
+      </a>
     </div>
   )
 }
