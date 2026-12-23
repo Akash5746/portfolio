@@ -24,7 +24,7 @@ import SectionHeading from "@/components/section-heading";
 import AnimatedGradientBackground from "@/components/animated-gradient-background";
 import ParticleBackground from "@/components/particle-background";
 import CustomCursor from "@/components/custom-cursor";
-import AiAssistant from "@/components/ai-assistant";
+import { InteractiveSpiderMan } from "@/components/interactive-spider-man";
 import ParticleText from "@/components/particle-text";
 import CertificationViewer from "@/components/certification-viewer";
 import { useToast } from "@/hooks/use-toast";
@@ -365,8 +365,8 @@ export default function Home() {
         <ParticleBackground />
         <CustomCursor />
 
-        {/* Floating 3D AI Assistant (fixed overlay, no layout impact) */}
-        <AiAssistant />
+        {/* Floating 3D Spider-Man-inspired hero (fixed overlay, no layout impact) */}
+        <InteractiveSpiderMan />
 
         {/* Navigation */}
         <Navbar />

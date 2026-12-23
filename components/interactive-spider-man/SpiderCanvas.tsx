@@ -1,14 +1,14 @@
 "use client"
 
-import { useEffect, useRef, type RefObject } from "react"
+import { useEffect, useRef } from "react"
 import { Canvas, useThree } from "@react-three/fiber"
 import * as THREE from "three"
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js"
-import AssistantCharacter from "./assistant-character"
-import type { AssistantInput } from "./types"
+import SpiderRig from "./spider-rig"
+import type { SpiderAnimationController } from "./animation-controller"
 
-const CAMERA_POSITION: [number, number, number] = [0.06, 1.46, 6.7]
-const LOOK_AT: [number, number, number] = [0.02, 1.4, 0]
+const CAMERA_POSITION: [number, number, number] = [0.16, 1.8, 8.6]
+const LOOK_AT: [number, number, number] = [0, 1.72, 0]
 
 function CameraAim() {
   const camera = useThree((state) => state.camera)
@@ -20,8 +20,8 @@ function CameraAim() {
 }
 
 /**
- * Local studio reflections generated from three's RoomEnvironment so the glossy
- * silver body reflects light without fetching an HDR from the network.
+ * Local studio reflections from three's RoomEnvironment — glossy suit colours pick up
+ * highlights without downloading any HDR maps.
  */
 function StudioEnvironment() {
   const gl = useThree((state) => state.gl)
@@ -32,7 +32,7 @@ function StudioEnvironment() {
     const room = new RoomEnvironment()
     const environment = pmrem.fromScene(room, 0.04)
     scene.environment = environment.texture
-    scene.environmentIntensity = 0.85
+    scene.environmentIntensity = 0.9
 
     return () => {
       scene.environment = null
@@ -45,18 +45,17 @@ function StudioEnvironment() {
   return null
 }
 
-export default function AssistantCanvas({
-  inputRef,
+export default function SpiderCanvas({
+  controller,
   onReady,
 }: {
-  inputRef: RefObject<AssistantInput>
+  controller: SpiderAnimationController
   onReady?: () => void
 }) {
   const onReadyRef = useRef(onReady)
   onReadyRef.current = onReady
 
-  // Tell the overlay the character is actually on screen before it starts any
-  // greeting or scroll choreography, so slow bundle loads never miss the wave.
+  // Wait until the GL context has actually rendered before the choreography starts.
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => onReadyRef.current?.())
     return () => window.cancelAnimationFrame(frame)
@@ -64,22 +63,21 @@ export default function AssistantCanvas({
 
   return (
     <Canvas
-      dpr={[1, 1.75]}
-      camera={{ position: CAMERA_POSITION, fov: 30, near: 0.1, far: 30 }}
+      dpr={[1, 1.5]}
+      camera={{ position: CAMERA_POSITION, fov: 30, near: 0.1, far: 40 }}
       gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
       style={{ background: "transparent", pointerEvents: "none" }}
     >
       <CameraAim />
       <StudioEnvironment />
 
-      <ambientLight intensity={0.3} />
-      <directionalLight position={[3.5, 5, 4]} intensity={1.7} color="#ffffff" />
-      <directionalLight position={[-4, 2.5, 1.5]} intensity={1.1} color="#7dd3fc" />
-      <pointLight position={[-2.4, 2.2, -2.4]} intensity={9} color="#38bdf8" distance={9} decay={2} />
-      <pointLight position={[2.6, 1.2, -1.8]} intensity={5} color="#e0f2fe" distance={8} decay={2} />
-      <pointLight position={[0, 0.1, -1.6]} intensity={5} color="#38bdf8" distance={6} decay={2} />
+      <ambientLight intensity={0.42} />
+      <directionalLight position={[3.2, 5.5, 4.5]} intensity={2.0} color="#ffffff" />
+      <directionalLight position={[-4.2, 3.2, 2.5]} intensity={0.75} color="#9ec5ff" />
+      <pointLight position={[-2.6, 3.0, -2.8]} intensity={16} color="#ff3b4d" distance={11} decay={2} />
+      <pointLight position={[2.6, 2.4, -2.6]} intensity={14} color="#3b82f6" distance={11} decay={2} />
 
-      <AssistantCharacter inputRef={inputRef} />
+      <SpiderRig controller={controller} />
     </Canvas>
   )
 }
