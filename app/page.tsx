@@ -24,6 +24,7 @@ import SectionHeading from "@/components/section-heading";
 import AnimatedGradientBackground from "@/components/animated-gradient-background";
 import ParticleBackground from "@/components/particle-background";
 import CustomCursor from "@/components/custom-cursor";
+import AiAssistant from "@/components/ai-assistant";
 import ParticleText from "@/components/particle-text";
 import CertificationViewer from "@/components/certification-viewer";
 import { useToast } from "@/hooks/use-toast";
@@ -363,6 +364,9 @@ export default function Home() {
         <AnimatedGradientBackground />
         <ParticleBackground />
         <CustomCursor />
+
+        {/* Floating 3D AI Assistant (fixed overlay, no layout impact) */}
+        <AiAssistant />
 
         {/* Navigation */}
         <Navbar />
